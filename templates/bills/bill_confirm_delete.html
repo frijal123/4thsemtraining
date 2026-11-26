@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Delete Bill - Vehicle Service Center{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-danger"><i class="bi bi-exclamation-triangle"></i> Delete Bill</h2>
+<div class="card shadow-sm" style="max-width: 500px;">
+    <div class="card-body">
+        <p>Are you sure you want to delete Bill #{{ bill.bill_id }} for vehicle
+           <strong>{{ bill.service_record.vehicle.vehicle_number }}</strong>
+           (Total: Rs. {{ bill.total_amount }})?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Yes, Delete</button>
+            <a href="{% url 'bill_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Bill #{{ bill.bill_id }} - Vehicle Service Center{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-receipt"></i> Bill #{{ bill.bill_id }}</h2>
+
+<div class="card shadow-sm" style="max-width: 600px;">
+    <div class="card-body">
+        <p><strong>Vehicle:</strong> {{ bill.service_record.vehicle.vehicle_number }}
+           ({{ bill.service_record.vehicle.brand }} {{ bill.service_record.vehicle.model }})</p>
+        <p><strong>Customer:</strong> {{ bill.service_record.vehicle.customer.full_name }}</p>
+        <p><strong>Service Type:</strong> {{ bill.service_record.service_type }}</p>
+        <p><strong>Bill Date:</strong> {{ bill.bill_date }}</p>
+        <hr>
+        <table class="table">
+            <tr><td>Labor Charge</td><td class="text-end">Rs. {{ bill.labor_charge }}</td></tr>
+            <tr><td>Parts Charge</td><td class="text-end">Rs. {{ bill.parts_charge }}</td></tr>
+            <tr><td>Tax</td><td class="text-end">Rs. {{ bill.tax }}</td></tr>
+            <tr class="table-active">
+                <td><strong>Total Amount</strong></td>
+                <td class="text-end"><strong>Rs. {{ bill.total_amount }}</strong></td>
+            </tr>
+        </table>
+        <a href="{% url 'bill_list' %}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back to Bills</a>
+        <a href="{% url 'bill_update' bill.pk %}" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit</a>
+    </div>
+</div>
+{% endblock %}

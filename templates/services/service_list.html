@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Services - Vehicle Service Center{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-wrench-adjustable"></i> Service Records</h2>
+    <a href="{% url 'service_create' %}" class="btn btn-info text-white">
+        <i class="bi bi-plus-lg"></i> Add Service
+    </a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="q" class="form-control" placeholder="Search by vehicle number..." value="{{ query }}">
+    </div>
+    <div class="col-auto">
+        <select name="status" class="form-select">
+            <option value="">All Statuses</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-search"></i> Filter</button>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Vehicle</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Mechanic</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in page_obj %}
+                <tr>
+                    <td>{{ service.service_id }}</td>
+                    <td>{{ service.vehicle.vehicle_number }}</td>
+                    <td>{{ service.service_date }}</td>
+                    <td>{{ service.service_type }}</td>
+                    <td>{{ service.mechanic_name }}</td>
+                    <td>Rs. {{ service.service_cost }}</td>
+                    <td>
+                        {% if service.status == 'Completed' %}
+                            <span class="badge bg-success">Completed</span>
+                        {% elif service.status == 'In Progress' %}
+                            <span class="badge bg-warning text-dark">In Progress</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{% url 'service_update' service.pk %}" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        {% if is_admin_user %}
+                        <a href="{% url 'service_delete' service.pk %}" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center text-muted py-3">No service records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'partials/pagination.html' %}
+{% endblock %}
